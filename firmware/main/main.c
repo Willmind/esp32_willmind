@@ -18,7 +18,8 @@ static const lv_point_precise_t paths[][6] = {
     {{51, 75}, {51, 9}, {30, 30}, {51, 9}, {72, 30}, {51, 9}},
     {{79, 75}, {79, 32}, {23, 32}, {46, 9}, {23, 32}, {46, 55}},
     {{23, 75}, {23, 32}, {79, 32}, {56, 9}, {79, 32}, {56, 55}},
-    {{14, 43}, {39, 65}, {88, 12}, {88, 12}, {88, 12}, {88, 12}}};
+    {{14, 43}, {39, 65}, {88, 12}, {88, 12}, {88, 12}, {88, 12}},
+    {{76, 72}, {76, 16}, {28, 16}, {28, 60}, {13, 45}, {28, 60}}};
 
 static lv_obj_t *label(int y, const lv_font_t *font, uint32_t color) {
     lv_obj_t *obj = lv_label_create(lv_screen_active());
@@ -62,25 +63,30 @@ static void layout(void) {
 }
 static void render(dial_frame_t f) {
     static const char *titles[] = {"READY",   "STRAIGHT", "TURN LEFT", "TURN RIGHT",
-                                   "ARRIVED", "OFFLINE",  "PAUSED"};
-    static const char *headlines[] = {"准备出发", "", "", "", "已到达", "待机", "暂停"};
-    static const char *prompts[] = {"点击开始演示", "继续直行",     "向左转",  "向右转",
-                                    "路线完成",     "等待手机连接", "等待更新"};
-    bool moving = f.turn >= STRAIGHT && f.turn <= RIGHT;
-    lv_line_set_points(symbol, paths[f.turn <= ARRIVED ? f.turn : 0], 6);
+                                   "ARRIVED", "OFFLINE",  "PAUSED", "RECORD", "LOCATING", "OFF ROUTE", "U TURN"};
+    static const char *headlines[] = {"准备出发", "", "",         "",         "已到达", "待机",
+                                      "暂停",     "", "正在定位", "偏离路线", ""};
+    static const char *prompts[] = {"点击开始演示", "继续直行",     "向左转",   "向右转",
+                                    "路线完成",     "等待手机连接", "等待更新", "记录去程",
+                                    "等待定位",     "请回路线",     "掉头"};
+    _Static_assert(sizeof titles / sizeof *titles == U_TURN + 1, "Incomplete display states");
+    bool moving = (f.turn >= STRAIGHT && f.turn <= RIGHT) || f.turn == RECORD || f.turn == U_TURN;
+    lv_line_set_points(symbol, paths[f.turn == U_TURN ? 5 : (f.turn <= ARRIVED ? f.turn : 0)], 6);
     lv_obj_set_style_text_font(number, moving ? &lv_font_montserrat_48 : &dial_han, 0);
     if (moving)
         lv_label_set_text_fmt(number, "%u m", f.meters);
     else
         lv_label_set_text(number, headlines[f.turn]);
     lv_label_set_text(caption, prompts[f.turn]);
-    if (f.count)
+    if (f.live)
+        lv_label_set_text(step_label, f.turn == RECORD ? "GPS   /   TRACK" : "GPS   /   WALK");
+    else if (f.count)
         lv_label_set_text_fmt(step_label, "DEMO   %u / %u", f.step, f.count);
     else
         lv_label_set_text(step_label, "WILLMIND   /   DIAL");
     lv_arc_set_value(target, f.count ? 100 * f.step / f.count : 0);
-    ESP_LOGI("dial", "display %s distance=%u step=%u/%u", titles[f.turn], f.meters, f.step,
-             f.count);
+    ESP_LOGI("dial", "display %s %s distance=%u step=%u/%u", f.live ? "GPS" : "DIAL",
+             titles[f.turn], f.meters, f.step, f.count);
 }
 void dial_publish(dial_frame_t frame) { xQueueOverwrite(updates, &frame); }
 void app_main(void) {
@@ -97,9 +103,10 @@ void app_main(void) {
     radio_start();
     dial_frame_t frame = {.turn = OFFLINE};
     for (;;) {
-        bool moving = frame.turn >= STRAIGHT && frame.turn <= RIGHT;
+        bool moving = (frame.turn >= STRAIGHT && frame.turn <= RIGHT) || frame.turn == RECORD ||
+                      frame.turn == U_TURN;
         if (!xQueueReceive(updates, &frame, moving ? pdMS_TO_TICKS(10000) : portMAX_DELAY))
-            frame = (dial_frame_t){.turn = STALE};
+            frame = (dial_frame_t){.turn = STALE, .live = frame.live};
         ESP_ERROR_CHECK(bsp_display_lock(1000));
         render(frame);
         bsp_display_unlock();

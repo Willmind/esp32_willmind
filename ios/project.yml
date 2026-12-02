@@ -7,14 +7,42 @@ targets:
     type: application
     platform: iOS
     sources: [RideDial]
+    info:
+      path: RideDial/Info.plist
+      properties:
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleDisplayName: 行迹圆屏
+        UIBackgroundModes: [location, bluetooth-central]
+        NSLocationWhenInUseUsageDescription: 记录去程，并在步行返程或锁屏时向圆屏发送转向和距离。
+        NSBluetoothAlwaysUsageDescription: 连接行迹圆屏，发送转向和距离。
+        UILaunchScreen: {}
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.willmind.ridedial.demo
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: 行迹圆屏
-        INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: 连接你的行迹圆屏，发送模拟路线的转向和距离。
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
-        CURRENT_PROJECT_VERSION: 2
-        MARKETING_VERSION: 0.1.0
+        CURRENT_PROJECT_VERSION: 3
+        MARKETING_VERSION: 0.2.0
         TARGETED_DEVICE_FAMILY: "1"
         SWIFT_VERSION: "5.0"
+  WalkUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [WalkUITests]
+    dependencies:
+      - target: RideDial
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.willmind.ridedial.walkuitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: RideDial
+schemes:
+  RideDial:
+    build:
+      targets:
+        RideDial: all
+    test:
+      targets: [WalkUITests]

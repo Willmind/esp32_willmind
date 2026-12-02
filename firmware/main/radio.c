@@ -41,9 +41,12 @@ static int receive(uint16_t conn, uint16_t attr, struct ble_gatt_access_ctxt *ct
     if (OS_MBUF_PKTLEN(ctx->om) != sizeof b ||
         ble_hs_mbuf_to_flat(ctx->om, b, sizeof b, &size) != 0)
         return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
-    if (b[0] != 1 || b[1] > ARRIVED || b[4] > b[5] || (b[1] != READY && b[4] == 0))
+    bool live = b[0] == 2;
+    bool valid_turn = b[1] <= ARRIVED || (live && b[1] >= RECORD && b[1] <= U_TURN);
+    if ((!live && b[0] != 1) || !valid_turn || b[4] > b[5] || (!live && b[1] != READY && b[4] == 0))
         return BLE_ATT_ERR_VALUE_NOT_ALLOWED;
-    dial_publish((dial_frame_t){b[1], b[2] | (b[3] << 8), b[4], b[5]});
+    dial_publish((dial_frame_t){
+        .turn = b[1], .meters = b[2] | (b[3] << 8), .step = b[4], .count = b[5], .live = live});
     return 0;
 }
 static const struct ble_gatt_chr_def chars[] = {

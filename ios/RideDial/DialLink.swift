@@ -1,53 +1,14 @@
 import CoreBluetooth
 import Foundation
 
-enum Turn: UInt8 {
-    case ready, straight, left, right, arrived
-
-    var title: String {
-        switch self {
-        case .ready: return "准备出发"
-        case .straight: return "继续直行"
-        case .left: return "向左转"
-        case .right: return "向右转"
-        case .arrived: return "已到达终点"
-        }
-    }
-
-    var icon: String {
-        switch self {
-        case .ready: return "location.north"
-        case .straight: return "arrow.up"
-        case .left: return "arrow.turn.up.left"
-        case .right: return "arrow.turn.up.right"
-        case .arrived: return "flag.checkered"
-        }
-    }
-}
-
-struct Cue: Equatable {
-    let turn: Turn
-    let meters: UInt16
-    let step: UInt8
-    static let idle = Cue(turn: .ready, meters: 0, step: 0)
-    static let route: [Cue] = [
-        .init(turn: .straight, meters: 180, step: 1), .init(turn: .straight, meters: 80, step: 1),
-        .init(turn: .left, meters: 60, step: 2), .init(turn: .left, meters: 20, step: 2),
-        .init(turn: .right, meters: 100, step: 3), .init(turn: .right, meters: 30, step: 3),
-        .init(turn: .arrived, meters: 0, step: 4)
-    ]
-    var packet: Data {
-        Data([1, turn.rawValue, UInt8(truncatingIfNeeded: meters), UInt8(meters >> 8), step, step == 0 ? 0 : 4])
-    }
-}
-
 final class DialLink: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeripheralDelegate {
     static let service = CBUUID(string: "6D229152-45F3-4B2B-A23D-3CD7FE117C10")
     static let channel = CBUUID(string: "6D229152-45F3-4B2B-A23D-3CD7FE117C11")
     @Published private(set) var status = "正在检查蓝牙"
     @Published private(set) var ready = false
     @Published private(set) var index: Int?
-    var cue: Cue { index.map { Cue.route[$0] } ?? .idle }
+    @Published private(set) var cue = Cue.idle
+    private var liveFixTime: Date?
     var playing: Bool { index != nil && cue.turn != .arrived }
 
     private var central: CBCentralManager!
@@ -67,13 +28,27 @@ final class DialLink: NSObject, ObservableObject, CBCentralManagerDelegate, CBPe
     func start() { guard ready else { return }; select(0) }
     func stop() { select(nil) }
 
+    func updateWalk(_ turn: Turn, meters: Double = 0, fixTime: Date? = nil) {
+        advance?.invalidate()
+        index = nil
+        liveFixTime = fixTime
+        cue = Cue(turn: turn, meters: UInt16(clamping: Int(meters.rounded())), step: 0, live: true)
+        send()
+    }
+
     private func select(_ next: Int?) {
         advance?.invalidate()
         index = next
+        liveFixTime = nil
+        cue = next.map { Cue.route[$0] } ?? .idle
         send()
     }
     private func send() {
         guard let device, let channel, pending == nil else { return }
+        if let liveFixTime, Date().timeIntervalSince(liveFixTime) >= 10 {
+            cue = Cue(turn: .locating, meters: 0, step: 0, live: true)
+            self.liveFixTime = nil
+        }
         pending = cue
         device.writeValue(cue.packet, for: channel, type: .withResponse)
     }

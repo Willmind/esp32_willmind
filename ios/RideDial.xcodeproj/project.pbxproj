@@ -7,13 +7,33 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		09571C72CFE6584AA373B8C8 /* ReturnTrail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 355CF30E8D32FAA72FE52E18 /* ReturnTrail.swift */; };
+		299FE3964CAFD6A6C87B171A /* WalkUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41250C62679C205BD447965D /* WalkUITests.swift */; };
 		4C2627365AEBC550765D64A2 /* DialLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC4F27A19DF47FB808C2B50E /* DialLink.swift */; };
+		9B0B561D1D0FDED3FC354B4C /* Cue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32AAA9FADA0C3E559F47481F /* Cue.swift */; };
+		AC30CEE86F7D63201B483196 /* WalkSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A87770ECC9EC0E287AE2874B /* WalkSession.swift */; };
 		CAB128388E2F50C9FACA52C9 /* RideDialApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 838140A5FD6BC4E481F01ED9 /* RideDialApp.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		3397A7C06E1BF60FAE5E0F72 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 14489FFA32287AA2169744A9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D606E52C0E7B37D8BE8DEF39;
+			remoteInfo = RideDial;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		32AAA9FADA0C3E559F47481F /* Cue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cue.swift; sourceTree = "<group>"; };
+		355CF30E8D32FAA72FE52E18 /* ReturnTrail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReturnTrail.swift; sourceTree = "<group>"; };
+		41250C62679C205BD447965D /* WalkUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkUITests.swift; sourceTree = "<group>"; };
 		838140A5FD6BC4E481F01ED9 /* RideDialApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideDialApp.swift; sourceTree = "<group>"; };
+		A87770ECC9EC0E287AE2874B /* WalkSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkSession.swift; sourceTree = "<group>"; };
+		AA600CC487C5A0D5F907D314 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		AC4F27A19DF47FB808C2B50E /* DialLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialLink.swift; sourceTree = "<group>"; };
+		DAD71988C004C088E6A145A4 /* WalkUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = WalkUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E639DFD9B11F011EB563584A /* RideDial.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RideDial.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -22,6 +42,7 @@
 			isa = PBXGroup;
 			children = (
 				B470F39FA20392FD1B52F805 /* RideDial */,
+				CD84F3B2FBE43E540B13A3C9 /* WalkUITests */,
 				D696557F2D230B3067E64434 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -29,16 +50,29 @@
 		B470F39FA20392FD1B52F805 /* RideDial */ = {
 			isa = PBXGroup;
 			children = (
+				32AAA9FADA0C3E559F47481F /* Cue.swift */,
 				AC4F27A19DF47FB808C2B50E /* DialLink.swift */,
+				AA600CC487C5A0D5F907D314 /* Info.plist */,
+				355CF30E8D32FAA72FE52E18 /* ReturnTrail.swift */,
 				838140A5FD6BC4E481F01ED9 /* RideDialApp.swift */,
+				A87770ECC9EC0E287AE2874B /* WalkSession.swift */,
 			);
 			path = RideDial;
+			sourceTree = "<group>";
+		};
+		CD84F3B2FBE43E540B13A3C9 /* WalkUITests */ = {
+			isa = PBXGroup;
+			children = (
+				41250C62679C205BD447965D /* WalkUITests.swift */,
+			);
+			path = WalkUITests;
 			sourceTree = "<group>";
 		};
 		D696557F2D230B3067E64434 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				E639DFD9B11F011EB563584A /* RideDial.app */,
+				DAD71988C004C088E6A145A4 /* WalkUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -46,6 +80,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		462F7DDCD7EA8679933CB761 /* WalkUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 831CD14C38300DA540149801 /* Build configuration list for PBXNativeTarget "WalkUITests" */;
+			buildPhases = (
+				5067976438E11627D23476EC /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				882FA85FEBFAEA0868A786EE /* PBXTargetDependency */,
+			);
+			name = WalkUITests;
+			packageProductDependencies = (
+			);
+			productName = WalkUITests;
+			productReference = DAD71988C004C088E6A145A4 /* WalkUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		D606E52C0E7B37D8BE8DEF39 /* RideDial */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 1CD36F0A39A717386BAF2928 /* Build configuration list for PBXNativeTarget "RideDial" */;
@@ -72,6 +124,9 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					462F7DDCD7EA8679933CB761 = {
+						TestTargetID = D606E52C0E7B37D8BE8DEF39;
+					};
 				};
 			};
 			buildConfigurationList = B8022FF6BE20416410D4E9B4 /* Build configuration list for PBXProject "RideDial" */;
@@ -89,21 +144,41 @@
 			projectRoot = "";
 			targets = (
 				D606E52C0E7B37D8BE8DEF39 /* RideDial */,
+				462F7DDCD7EA8679933CB761 /* WalkUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXSourcesBuildPhase section */
+		5067976438E11627D23476EC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				299FE3964CAFD6A6C87B171A /* WalkUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		8BC5B361AC2D0E6FEF4E67C8 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9B0B561D1D0FDED3FC354B4C /* Cue.swift in Sources */,
 				4C2627365AEBC550765D64A2 /* DialLink.swift in Sources */,
+				09571C72CFE6584AA373B8C8 /* ReturnTrail.swift in Sources */,
 				CAB128388E2F50C9FACA52C9 /* RideDialApp.swift in Sources */,
+				AC30CEE86F7D63201B483196 /* WalkSession.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		882FA85FEBFAEA0868A786EE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D606E52C0E7B37D8BE8DEF39 /* RideDial */;
+			targetProxy = 3397A7C06E1BF60FAE5E0F72 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		101CEB865C6ED713D9AA592A /* Debug */ = {
@@ -174,16 +249,16 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RideDial/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "行迹圆屏";
-				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "连接你的行迹圆屏，发送模拟路线的转向和距离。";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.willmind.ridedial.demo;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
@@ -191,27 +266,63 @@
 			};
 			name = Debug;
 		};
+		3554178E5AE513357FA655A0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.willmind.ridedial.walkuitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = RideDial;
+			};
+			name = Release;
+		};
 		8F99F7FE5262E54485D7916B /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RideDial/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "行迹圆屏";
-				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "连接你的行迹圆屏，发送模拟路线的转向和距离。";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.willmind.ridedial.demo;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
+		};
+		A8D76CA350BC800EAF609AE7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.willmind.ridedial.walkuitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = RideDial;
+			};
+			name = Debug;
 		};
 		F08939182272D9F07C501CE5 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -277,6 +388,15 @@
 			buildConfigurations = (
 				2FBF50CAD09EDCFB5EF13076 /* Debug */,
 				8F99F7FE5262E54485D7916B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		831CD14C38300DA540149801 /* Build configuration list for PBXNativeTarget "WalkUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A8D76CA350BC800EAF609AE7 /* Debug */,
+				3554178E5AE513357FA655A0 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
