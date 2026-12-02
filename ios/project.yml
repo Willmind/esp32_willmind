@@ -1,0 +1,20 @@
+name: RideDial
+options:
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  RideDial:
+    type: application
+    platform: iOS
+    sources: [RideDial]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.willmind.ridedial.demo
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: 行迹圆屏
+        INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: 连接你的行迹圆屏，发送模拟路线的转向和距离。
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 0.1.0
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
