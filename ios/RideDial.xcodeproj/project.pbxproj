@@ -174,7 +174,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "行迹圆屏";
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "连接你的行迹圆屏，发送模拟路线的转向和距离。";
@@ -196,7 +196,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "行迹圆屏";
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "连接你的行迹圆屏，发送模拟路线的转向和距离。";

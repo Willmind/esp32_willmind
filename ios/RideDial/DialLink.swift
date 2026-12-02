@@ -53,6 +53,7 @@ final class DialLink: NSObject, ObservableObject, CBCentralManagerDelegate, CBPe
     private var central: CBCentralManager!
     private var device: CBPeripheral?
     private var channel: CBCharacteristic?
+    private var connectionTimeout: Timer?
     private var pending: Cue?
     private var advance: Timer?
     #if DEBUG
@@ -77,6 +78,7 @@ final class DialLink: NSObject, ObservableObject, CBCentralManagerDelegate, CBPe
         device.writeValue(cue.packet, for: channel, type: .withResponse)
     }
     private func resetLink() {
+        connectionTimeout?.invalidate()
         advance?.invalidate()
         pending = nil
         channel = nil
@@ -105,6 +107,11 @@ final class DialLink: NSObject, ObservableObject, CBCentralManagerDelegate, CBPe
         device = peripheral
         status = "正在连接圆屏"
         central.connect(peripheral)
+        // Core Bluetooth can keep an unavailable peripheral pending indefinitely.
+        connectionTimeout = Timer.scheduledTimer(withTimeInterval: 12, repeats: false) { [weak self] _ in
+            guard let self, self.device === peripheral, !self.ready else { return }
+            self.central.cancelPeripheralConnection(peripheral)
+        }
     }
     func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
         guard peripheral === device else { return }
@@ -133,6 +140,7 @@ final class DialLink: NSObject, ObservableObject, CBCentralManagerDelegate, CBPe
         guard error == nil, let endpoint = service.characteristics?.first(where: {
             $0.uuid == Self.channel && $0.properties.contains(.write)
         }) else { central.cancelPeripheralConnection(peripheral); return }
+        connectionTimeout?.invalidate()
         channel = endpoint
         ready = true
         status = "已连接圆屏"

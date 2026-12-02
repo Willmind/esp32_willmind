@@ -44,3 +44,9 @@ iPhone 作为 BLE central，寻找服务 `6D229152-45F3-4B2B-A23D-3CD7FE117C10`�
 - 中文字形由 LVGL 分发的 Source Han Sans SC 裁剪生成，字形生成参数见 `firmware/fonts/dial_han.c` 文件头，授权随附于 `firmware/fonts/OFL.txt`。第三方组件保留各自许可。[微雪板级支持](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.75C) · [LVGL](https://github.com/lvgl/lvgl)
 
 下一阶段可将模拟路线替换为真实导航事件，再验证 iPhone 锁屏期间的位置更新、圆屏提示时机和偏航重算。首版的验收场景为前台模拟回放。
+
+## 真机验收 · 2026-12-03
+
+使用 iPhone 16 Pro Max 和微雪 1.75C。圆屏在「左转 60 米」处硬件复位后，App 自动重连并重发当前提示，随后继续播放至到达。用户在实体圆屏上确认「已到达」「路线完成」均完整显示。更新 App 时串口记录到断连后立即清除提示并回到待机。最终 iOS 0.1.0（Build 2）重新连接，完整走过 7 帧，未出现中途复位。设备查询确认它与 MotoNav 0.16.0（Build 25）同时安装。
+
+本次实测应用镜像 `ride_dial.bin` 的 SHA-256 为 `422abeed02c881707fa12f8f2146045121cc16b6c4bb6e825bca316f54b30fb1`。刷写前已在本机保存原设备的完整 32 MB Flash、旧 iOS 开发安装包和应用文档、偏好。
